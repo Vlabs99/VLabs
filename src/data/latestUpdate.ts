@@ -7,6 +7,6 @@ export const latestUpdate = {
   apkUrl:
     "https://drive.google.com/uc?export=download&id=1bCeKaJGXkxqknyC78hPUDeTh7cI1lFo9",
   badge: "Latest Update",
-  date: "August 2026",
+  date: "December 2026",
   link: "/projects/routeguard",
 }

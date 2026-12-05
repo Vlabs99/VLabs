@@ -37,7 +37,7 @@ export default function RouteGuardPrivacy() {
           </p>
 
           <div className="mt-6 flex flex-wrap gap-4 text-xs font-mono text-white/40 border-t border-white/10 pt-6">
-            <div><span className="text-neon-cyan">Effective Date:</span> August 1, 2026</div>
+            <div><span className="text-neon-cyan">Effective Date:</span> 5 December 2026</div>
             <div><span className="text-neon-cyan">App Name:</span> RouteGuard</div>
             <div><span className="text-neon-cyan">Developer:</span> VLabs</div>
           </div>

@@ -47,7 +47,9 @@ export const developer = {
   email: 'vlabs.digital@gmail.com',
   profileImage: assetUrl('preview.webp'),
   profileImageFallback: assetUrl('images/profile-placeholder.svg'),
-  resumeUrl: assetUrl('resume/Vishwarajsinh-Chudasama-Resume.pdf'),
+  
+resumeUrl: assetUrl('resume/Vishwarajsinh_Chudasama_Resume.pdf'),
+
   tagline:
     'I build advanced Android apps and modern websites using AI-assisted workflows — merging architecture thinking, creativity, and intelligent tooling to ship scalable realtime systems faster.',
   bio: [
@@ -130,8 +132,8 @@ export const vchatProject = {
 
 export const routeguardProject = {
   name: 'RouteGuard',
-  version: 'v1.0 In Development',
-  status: 'In Development',
+  version: 'v1.0.0',
+  status: 'Release Ready',
   tagline: 'Community-Driven Road Awareness Platform',
   summary:
     'RouteGuard is a community-powered platform that helps people stay informed about road conditions in real time. Users can report traffic police checkpoints, roadblocks, accidents, road damage, construction work, and other road events. Reports are verified by the community and automatically expire after a configurable time to keep information accurate and relevant.',
@@ -151,15 +153,18 @@ export const routeguardProject = {
   ],
   stats: [
     { label: 'Background Engine', value: 'WorkManager', detail: 'Proximity alerts' },
-    { label: 'Verification', value: 'Trust Engine', detail: 'Upvote & Confirmation' },
+    { label: 'Verification', value: 'Cloud Functions', detail: 'Server Trust Engine' },
     { label: 'Localization', value: '3 Languages', detail: 'En / Hi / Gu' },
     { label: 'Mapping', value: 'OpenStreetMap', detail: 'OsmDroid rendering' },
   ],
   techBadges: [
     'Java',
     'Android',
-    'Firebase Authentication',
     'Cloud Firestore',
+    'Firebase Cloud Functions',
+    'Cloudinary',
+    'FCM',
+    'Firebase Authentication',
     'OpenStreetMap',
     'XML',
     'Material Design',
@@ -190,7 +195,7 @@ export const portfolioProjects: PortfolioProject[] = [
     id: 'routeguard',
     name: 'RouteGuard',
     tagline: 'Community-Driven Road Awareness Platform',
-    status: 'In Development',
+    status: 'Release Ready',
     summary:
       'RouteGuard is a community-powered platform that helps people stay informed about road conditions in real time. Users can report traffic police checkpoints, roadblocks, accidents, road damage, construction work, and other road events. Reports are verified by the community and automatically expire after a configurable time to keep information accurate and relevant.',
     banner: assetUrl('screenshots/routeguard-main.png'),
@@ -198,8 +203,11 @@ export const portfolioProjects: PortfolioProject[] = [
     techBadges: [
       'Java',
       'Android',
-      'Firebase Authentication',
       'Cloud Firestore',
+      'Firebase Cloud Functions',
+      'Cloudinary',
+      'FCM',
+      'Firebase Authentication',
       'OpenStreetMap',
       'XML',
       'Material Design',

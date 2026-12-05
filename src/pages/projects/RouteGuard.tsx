@@ -49,9 +49,9 @@ const screenshots = [
 
 const metrics = [
   { label: 'Platform', value: 'Android Native', detail: 'Java + Material Design 3', icon: Smartphone },
-  { label: 'Backend', value: 'Firebase', detail: 'Firestore + Auth + Storage', icon: Database },
+  { label: 'Backend & Media', value: 'Firebase + Cloudinary', detail: 'Firestore + Functions + FCM', icon: Database },
   { label: 'Maps Engine', value: 'OpenStreetMap', detail: 'OsmDroid GIS Rendering', icon: MapPin },
-  { label: 'Project Status', value: 'In Development', detail: 'v1.0 Case Study', icon: Shield },
+  { label: 'Project Status', value: 'Release Ready', detail: 'v1.0.0 Production Build', icon: Shield },
 ];
 
 const keyFeatures = [
@@ -83,7 +83,7 @@ const keyFeatures = [
   {
     icon: ThumbsUp,
     title: 'Community Verification & Trust System',
-    desc: 'Upvoting, downvoting, and "Still Exists" status confirmations calculate a live credibility trust score for each report.',
+    desc: 'Users cast upvotes, downvotes, and status confirmations, backed by deployed Firestore Security Rules and deployment-ready Cloud Functions aggregation logic.',
   },
   {
     icon: Shield,
@@ -113,16 +113,16 @@ const keyFeatures = [
 ];
 
 const milestones = [
-  "Initial Android project architecture (Manager/Helper pattern)",
+  "Initial Android project architecture (Manager & Repository pattern)",
   "OpenStreetMap (OsmDroid) interactive map rendering",
   "Firestore realtime hazard report snapshot listeners",
-  "Travel Mode background trip monitoring via WorkManager",
+  "Travel Mode background trip monitoring via WorkManager & FCM",
   "Proximity notification engine with capped report cache",
-  "Community Trust Score & upvote/downvote engine",
-  "Verification status badges & user comments pipeline",
-  "100% localization audit across English, Hindi, and Gujarati",
-  "AppCompatDelegate locale switcher implementation",
-  "Production APK build & zero hardcoded strings verification"
+  "Server-driven Trust Score & trigger logic implemented in Cloud Functions source",
+  "Verification status badges, confirmations & comments pipeline",
+  "Cloudinary REST API upload pipeline with URI validation",
+  "Deployed hardened Firestore Security Rules & implemented cleanup triggers",
+  "Multi-language localization (En/Hi/Gu) & v1.0.0 release build"
 ];
 
 export default function RouteGuard() {
@@ -171,19 +171,19 @@ export default function RouteGuard() {
               transition={{ delay: 0.15 }}
               className="inline-flex flex-col sm:flex-row items-center justify-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/10 backdrop-blur-md mb-10 shadow-[0_0_30px_rgba(0,240,255,0.05)]"
             >
-              <div className="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/20">
+              <div className="flex items-center gap-3 px-5 py-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
                 <span className="relative flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
                 </span>
-                <span className="text-amber-400 font-bold tracking-wide">In Development</span>
+                <span className="text-emerald-400 font-bold tracking-wide">Release Ready</span>
               </div>
 
               <div className="w-full sm:w-px h-px sm:h-8 bg-white/10"></div>
 
               <div className="flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/5 border border-white/5 hover:bg-white/10 transition-colors">
                 <span className="text-white/50 font-mono text-sm uppercase tracking-wider">Version:</span>
-                <span className="text-white font-bold tracking-wide">v1.0</span>
+                <span className="text-white font-bold tracking-wide">v1.0.0</span>
               </div>
 
               <div className="w-full sm:w-px h-px sm:h-8 bg-white/10"></div>
@@ -335,8 +335,8 @@ export default function RouteGuard() {
                 </div>
                 <ul className="text-sm text-white/60 space-y-2 font-mono">
                   <li>• TravelModeManager</li>
-                  <li>• TrustScoreEngine</li>
-                  <li>• WorkManager Service</li>
+                  <li>• UploadManager + Validation</li>
+                  <li>• WorkManager + FCM</li>
                   <li>• GeoHaversineFilter</li>
                 </ul>
               </div>
@@ -350,9 +350,9 @@ export default function RouteGuard() {
                 </div>
                 <ul className="text-sm text-white/60 space-y-2 font-mono">
                   <li>• Cloud Firestore Sync</li>
-                  <li>• Firebase Auth Boundary</li>
-                  <li>• Firebase Storage Photos</li>
-                  <li>• OsmDroid GIS Tile Server</li>
+                  <li>• Cloud Functions (Source Ready)</li>
+                  <li>• Cloudinary REST API</li>
+                  <li>• Firebase Auth & FCM</li>
                 </ul>
               </div>
             </div>
@@ -367,16 +367,16 @@ export default function RouteGuard() {
               </h2>
               <div className="space-y-4 text-sm font-mono">
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div className="text-neon-cyan font-bold mb-1">reports/{'{reportId}'}</div>
-                  <div className="text-white/60">category, geoPoint, trustScore, createdAt, expiresAt, status, reporterUid, photoUrl</div>
+                  <div className="text-neon-cyan font-bold mb-1">reports/{'{reportId}'} + subcollections</div>
+                  <div className="text-white/60">type, lat, lon, verificationStatus, confidenceScore, upvotes, downvotes, commentCount, expiresAt, imageUrl, cloudinaryPublicId; subcollections: votes, comments</div>
                 </div>
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div className="text-neon-violet font-bold mb-1">confirmations/{'{confirmId}'}</div>
-                  <div className="text-white/60">reportId, userId, type ("STILL_EXISTS" | "CLEARED"), timestamp</div>
+                  <div className="text-neon-violet font-bold mb-1">report_confirmations/{'{reportId}_{userId}'}</div>
+                  <div className="text-white/60">reportId, userId, status ("ACTIVE" | "GONE"), timestamp</div>
                 </div>
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10">
-                  <div className="text-emerald-400 font-bold mb-1">users/{'{userId}'}</div>
-                  <div className="text-white/60">trustLevel, reportsSubmitted, verifiedVotesCount, reputationScore</div>
+                  <div className="text-emerald-400 font-bold mb-1">users & trust_scores & notifications</div>
+                  <div className="text-white/60">trustScore, userLevel, isBlocked, fcmToken; trust_scores/{'{userId}'} archive ledger & notifications/{'{notificationId}'} schema</div>
                 </div>
               </div>
             </section>
@@ -415,11 +415,11 @@ export default function RouteGuard() {
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan font-mono font-bold text-xs">3</span>
-                  <span><strong>Verification:</strong> Passing commuters tap "Still Exists" or "Cleared" to cast verification votes.</span>
+                  <span><strong>Verification:</strong> Passing commuters vote or confirm ("ACTIVE" / "GONE") to validate live hazard state.</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-neon-cyan/10 border border-neon-cyan/30 text-neon-cyan font-mono font-bold text-xs">4</span>
-                  <span><strong>Resolution:</strong> Reports that reach negative trust thresholds or exceed expiration TTL are automatically purged.</span>
+                  <span><strong>Backend Aggregation (Source Ready):</strong> Cloud Functions triggers (<code>onVoteWritten</code>, <code>onConfirmationWritten</code>, <code>onCommentCreated</code>) are implemented in project source to transactionally aggregate confidence scores, report status, and user Trust Scores once deployed.</span>
                 </li>
               </ol>
             </div>
@@ -427,13 +427,13 @@ export default function RouteGuard() {
             <div className="glass-card p-8">
               <h2 className="text-2xl font-display font-bold mb-6 text-white flex items-center gap-3">
                 <BarChart3 className="h-6 w-6 text-amber-400" />
-                Trust Score Mathematical Logic
+                Server-Driven Trust Score Logic
               </h2>
               <div className="p-4 rounded-xl bg-white/[0.03] border border-white/10 mb-4 font-mono text-xs text-neon-cyan">
-                TrustScore = (Upvotes * 1.5) - (Downvotes * 2.0) + (ReporterLevel * 0.5) - TimeDecay
+                TrustScore = clamp(0..100, 50 + (PosVotes * 2) - (NegVotes * 3) + (Verified * 10) - (Disputed * 15))
               </div>
               <p className="text-white/60 text-sm leading-relaxed">
-                Reports accumulate credibility based on positive confirmations weighted against user reputation levels. Negative votes carry higher weight to suppress spam quickly. Time decay reduces trust score exponentially over hours to prevent obsolete reports from lingering.
+                Implemented in the Firebase Cloud Functions backend source (ready for deployment, not yet active in production) to combine live votes/reports with an archived deleted-report ledger in <code>trust_scores/{'{userId}'}</code> and map scores to <code>userLevel</code> tiers. The deployed app currently runs with hardened Firestore Security Rules and client-side cross-user trust writes removed.
               </p>
             </div>
           </section>
@@ -465,8 +465,8 @@ export default function RouteGuard() {
                 <div className="w-12 h-12 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto mb-4 font-bold font-mono">
                   03
                 </div>
-                <h3 className="font-bold text-white mb-2">3. Expired / Cleared</h3>
-                <p className="text-xs text-white/50 leading-relaxed">TTL expires or "Cleared" votes threshold reached. Report marker automatically detached from live map.</p>
+                <h3 className="font-bold text-white mb-2">3. Expired / Cascade Cleanup</h3>
+                <p className="text-xs text-white/50 leading-relaxed">Expired reports are filtered out in the live app; <code>onReportDeleted</code> is implemented in Cloud Functions source (pending deployment) to cascade-clean subcollections, notifications, and Cloudinary images.</p>
               </div>
             </div>
           </section>
@@ -498,7 +498,7 @@ export default function RouteGuard() {
                   <strong className="text-white">Snapshot Listener Lifecycle Management:</strong> Real-time Firestore listeners automatically attach on screen entry and detach on <code>onStop()</code> to prevent memory leaks.
                 </p>
                 <p>
-                  <strong className="text-white">Compressed Media Pipeline:</strong> Photos attached to hazard reports are compressed on-device before uploading to Firebase Storage, keeping data usage minimal for mobile network conditions.
+                  <strong className="text-white">Compressed Media Pipeline:</strong> Photos attached to hazard reports are validated across both <code>file://</code> and <code>content://</code> URIs and compressed on-device before uploading via the Cloudinary REST API, keeping mobile bandwidth minimal.
                 </p>
               </div>
             </section>
@@ -513,10 +513,10 @@ export default function RouteGuard() {
               </h2>
               <div className="space-y-4 text-sm text-white/60">
                 <p>
-                  <strong className="text-white">Firestore Security Boundaries:</strong> Strict security rules enforce user authentication on vote creation and prevent unauthorized report modifications or field tampering.
+                  <strong className="text-white">Deployed Hardened Firestore Security Rules:</strong> Live in production, enforcing <code>isNotBlocked()</code> checks across writes, owner-only private <code>users/{'{userId}'}</code> reads, vote/confirmation ownership constraints, and read-only protection on <code>trust_scores</code> and <code>behavior_analysis</code>.
                 </p>
                 <p>
-                  <strong className="text-white">Guest Mode Data Isolation:</strong> Read-only access for guest users ensures anonymous commuters can inspect live maps without writing data to cloud database collections.
+                  <strong className="text-white">Guest Mode Data Isolation:</strong> Read-only access for guest users ensures anonymous commuters can inspect live maps and comments without write privileges.
                 </p>
               </div>
             </section>
@@ -524,14 +524,14 @@ export default function RouteGuard() {
             <section className="glass-card p-8">
               <h2 className="text-2xl font-display font-bold mb-6 text-white flex items-center gap-3">
                 <Award className="h-6 w-6 text-emerald-400" />
-                Scalability Plan
+                Cloud Functions & Scalability
               </h2>
               <div className="space-y-4 text-sm text-white/60">
                 <p>
-                  <strong className="text-white">Geohash Spatial Partitioning:</strong> Future scaling will index reports using Geohashes to partition Firestore spatial queries by grid cells for global city expansion.
+                  <strong className="text-white">Deployment-Ready Cloud Functions Source:</strong> Implemented in source (not yet deployed to production): paginated <code>onReportCreated</code> notification fan-out, retry-safe <code>onReportDeleted</code> cascade cleanup (comments, votes, confirmations, notifications, and Cloudinary assets), and transactional triggers (<code>onCommentCreated</code>, <code>onCommentDeleted</code>, <code>onVoteWritten</code>, <code>onConfirmationWritten</code>).
                 </p>
                 <p>
-                  <strong className="text-white">Automated TTL Cloud Functions:</strong> Background Cloud Functions to purge expired reports automatically, reducing client-side filtering load.
+                  <strong className="text-white">Geohash Spatial Partitioning:</strong> Future scaling can index reports using Geohashes to partition Firestore spatial queries by grid cells across wider regions.
                 </p>
               </div>
             </section>
@@ -602,17 +602,17 @@ export default function RouteGuard() {
                 {
                   title: 'Backend & Cloud',
                   icon: Database,
-                  techs: ['Firebase Auth', 'Cloud Firestore', 'Firebase Storage']
+                  techs: ['Firebase Auth', 'Cloud Firestore', 'Cloud Functions (Source Ready)', 'FCM Push Alerts', 'Cloudinary REST API']
                 },
                 {
                   title: 'Background & GIS',
                   icon: Radio,
-                  techs: ['WorkManager', 'OsmDroid (OpenStreetMap)', 'FusedLocationProvider', 'Geocoding']
+                  techs: ['WorkManager', 'OsmDroid (OpenStreetMap)', 'FusedLocationProvider', 'Nominatim Geocoding']
                 },
                 {
-                  title: 'Architecture & i18n',
+                  title: 'Architecture & Security',
                   icon: Layers,
-                  techs: ['Manager Pattern', 'Snapshot Listeners', 'AppCompatDelegate Locales', 'Haversine Geo-Filters']
+                  techs: ['Manager & Repository', 'Trust Engine (Source Ready)', 'Deployed Firestore Rules', 'AppCompatDelegate Locales']
                 }
               ].map((category, idx) => (
                 <div key={idx} className="glass-card p-6 flex flex-col h-full group hover:border-neon-cyan/40 hover:shadow-[0_10px_30px_rgba(0,240,255,0.1)] transition-all duration-300">
